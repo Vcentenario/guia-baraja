@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Configuración de vista adaptada a móviles y escalado limpio -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GUÍA RÁPIDA PARA TU BARAJA</title>
+
+  <!-- Tipografía Inter para máxima legibilidad en pantallas pequeñas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS para diseño móvil-first rápido, limpio y adaptable -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    // Configuración de colores y fuentes con estética editorial de naipes
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            papel: '#FAF7F2',
+            tinta: '#161513',
+            cardbg: '#FFFFFF',
+            borde: '#161513',
+            fucsia: '#E11D48',
+            lima: '#84CC16',
+            cobalto: '#2563EB',
+            ambar: '#F59E0B',
+          },
+          boxShadow: {
+            brutal: '4px 4px 0px #161513',
+            brutalSm: '2px 2px 0px #161513',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Mejoras sutiles de tacto y scroll sin desbordes horizontales */
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: #FAF7F2;
+      color: #161513;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Patrón sutil de fondo tipo zine de naipes */
+    .bg-zine-dots {
+      background-image: radial-gradient(#16151314 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    /* Transición suave para tarjetas y avisos */
+    .card-item {
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .card-item:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0px #161513;
+    }
+  </style>
+</head>
+<body class="bg-zine-dots min-h-screen font-sans antialiased text-tinta selection:bg-ambar selection:text-tinta">
+  <!-- Contenedor principal centrado y cómodo en móvil -->
+  <div class="max-w-xl mx-auto px-4 pt-5 pb-14">
+
+    <!-- CABECERA TIPO ZINE / GUÍA DE BOLSILLO -->
+    <header class="bg-cardbg border-2 border-borde rounded-2xl p-5 shadow-brutal mb-5">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <!-- Indicador de palos de la baraja -->
+        <div class="inline-flex items-center gap-2 bg-papel border border-borde rounded-full px-3 py-1 text-sm font-bold tracking-tight" aria-label="Palos de la baraja">
+          <span class="text-tinta">♠</span>
+          <span class="text-fucsia">♥</span>
+          <span class="text-tinta">♣</span>
+          <span class="text-fucsia">♦</span>
+        </div>
+
+        <!-- Botón de copiar o compartir enlace -->
+        <div class="flex items-center gap-2">
+          <button
+            id="btn-copiar"
+            type="button"
+            onclick="copiarEnlace()"
+            class="inline-flex items-center gap-1.5 bg-papel hover:bg-ambar/30 active:translate-y-0.5 text-tinta font-semibold text-xs px-3 py-2 rounded-xl border-2 border-borde shadow-brutalSm transition cursor-pointer"
+            aria-label="Copiar enlace de esta guía"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span id="texto-copiar">Copiar enlace</span>
+          </button>
+
+          <button
+            id="btn-compartir"
+            type="button"
+            onclick="compartirGuia()"
+            class="inline-flex items-center justify-center bg-tinta hover:bg-tinta/90 active:translate-y-0.5 text-papel font-semibold text-xs p-2 rounded-xl border-2 border-borde shadow-brutalSm transition cursor-pointer"
+            title="Compartir guía"
+            aria-label="Compartir guía"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M16 6l-4-4-4 4M12 2v13" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Título y subtítulo obligatorios -->
+      <h1 class="text-2xl sm:text-3xl font-black tracking-tight leading-none uppercase text-tinta">
+        GUÍA RÁPIDA PARA TU BARAJA
+      </h1>
+      <p class="mt-2 text-base font-medium text-tinta/80">
+        Por si no sabes por dónde empezar
+      </p>
+
+      <!-- Botón visible para desplegar u ocultar el creador de bloques -->
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
+        <button
+          id="btn-toggle-formulario"
+          type="button"
+          onclick="alternarFormulario()"
+          aria-expanded="false"
+          aria-controls="panel-nuevo-bloque"
+          class="inline-flex items-center gap-2 bg-lima hover:bg-lima/90 active:translate-y-0.5 text-tinta font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl border-2 border-borde shadow-brutalSm transition cursor-pointer"
+        >
+          <span id="icono-toggle-form" class="text-base leading-none font-black">+</span>
+          <span id="texto-toggle-form">Añadir bloque</span>
+        </button>
+
+        <button
+          id="btn-restablecer-personalizados"
+          type="button"
+          onclick="restablecerPersonalizados()"
+          class="hidden inline-flex items-center gap-1.5 bg-papel hover:bg-fucsia/15 text-tinta/80 hover:text-fucsia font-bold text-xs px-3 py-2 rounded-xl border border-borde transition cursor-pointer"
+        >
+          Borrar bloques añadidos
+        </button>
+      </div>
+
+      <!-- Formulario desplegable para crear o editar cualquier bloque -->
+      <section
+        id="panel-nuevo-bloque"
+        aria-label="Crear o editar bloque"
+        class="hidden mt-4 pt-4 border-t-2 border-borde"
+      >
+        <div class="flex items-center justify-between mb-3">
+          <h2 id="titulo-formulario-bloque" class="text-sm sm:text-base font-black uppercase tracking-tight">
+            Nuevo bloque
+          </h2>
+          <button
+            type="button"
+            onclick="cerrarFormulario()"
+            class="text-xs font-extrabold px-2.5 py-1 rounded-lg border border-borde bg-papel hover:bg-ambar/30 cursor-pointer"
+          >
+            Cerrar
+          </button>
+        </div>
+
+        <form id="form-nuevo-bloque" onsubmit="guardarBloquePersonalizado(event)" class="space-y-3.5">
+          <input type="hidden" id="bloque-editando-id" value="" />
+          <input type="hidden" id="bloque-editando-tipo" value="custom" />
+          <div>
+            <label for="input-titulo" class="block text-xs font-extrabold uppercase tracking-wider mb-1">
+              Título del bloque o juego *
+            </label>
+            <input
+              id="input-titulo"
+              type="text"
+              required
+              maxlength="70"
+              placeholder="Ej.: La carta de la verdad o Ronda relámpago"
+              class="w-full bg-papel text-tinta text-sm font-medium px-3.5 py-2.5 rounded-xl border-2 border-borde focus:outline-none focus:bg-white"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="select-situacion" class="block text-xs font-extrabold uppercase tracking-wider mb-1">
+                Situación o categoría *
+              </label>
+              <select
+                id="select-situacion"
+                class="w-full bg-papel text-tinta text-sm font-semibold px-3.5 py-2.5 rounded-xl border-2 border-borde focus:outline-none focus:bg-white cursor-pointer"
+              >
+                <option value="previa">Previa</option>
+                <option value="pareja">Pareja</option>
+                <option value="bar">Bar</option>
+                <option value="decisiones">Decisiones</option>
+                <option value="rompehielos">Rompehielos</option>
+                <option value="otro">Otro</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="select-icono" class="block text-xs font-extrabold uppercase tracking-wider mb-1">
+                Palo o icono decorativo (opcional)
+              </label>
+              <select
+                id="select-icono"
+                class="w-full bg-papel text-tinta text-sm font-semibold px-3.5 py-2.5 rounded-xl border-2 border-borde focus:outline-none focus:bg-white cursor-pointer"
+              >
+                <option value="♠">♠ Picas (oscuro)</option>
+                <option value="♥">♥ Corazones (fucsia)</option>
+                <option value="♣">♣ Tréboles (lima)</option>
+                <option value="♦">♦ Diamantes (cobalto)</option>
+                <option value="★">★ Estrella (ámbar)</option>
+                <option value="🎲">🎲 Dado (ámbar)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="textarea-descripcion" class="block text-xs font-extrabold uppercase tracking-wider mb-1">
+              Descripción o reglas *
+            </label>
+            <textarea
+              id="textarea-descripcion"
+              required
+              rows="3"
+              maxlength="450"
+              placeholder="Explica cómo se juega o cómo usar la baraja en este momento..."
+              class="w-full bg-papel text-tinta text-sm font-medium px-3.5 py-2.5 rounded-xl border-2 border-borde focus:outline-none focus:bg-white resize-y"
+            ></textarea>
+          </div>
+
+          <div class="flex items-center justify-end gap-2 pt-1">
+            <button
+              type="button"
+              onclick="cerrarFormulario()"
+              class="px-3.5 py-2 rounded-xl border-2 border-borde bg-papel hover:bg-tinta/5 text-xs sm:text-sm font-extrabold cursor-pointer"
+            >
+              Cancelar
+            </button>
+            <button
+              id="btn-guardar-bloque"
+              type="submit"
+              class="px-4 py-2 rounded-xl border-2 border-borde bg-tinta hover:bg-tinta/90 text-papel text-xs sm:text-sm font-extrabold shadow-brutalSm cursor-pointer"
+            >
+              Guardar bloque
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Barra de aviso / feedback sin alert() -->
+      <div
+        id="aviso-estado"
+        role="status"
+        aria-live="polite"
+        class="hidden mt-3 text-xs font-bold px-3 py-2 rounded-xl border-2 border-borde bg-lima/40 text-tinta"
+      ></div>
+    <!-- LISTADO DE JUEGOS Y USOS RÁPIDOS (DINÁMICOS DESDE ESTADO / LOCALSTORAGE) -->
+    <main id="lista-juegos" class="space-y-4">
+
+      <!-- Contenedor donde se renderizan todos los bloques (iniciales y añadidos) -->
+      <div id="contenedor-bloques-todos" class="space-y-4"></div>
+
+    </main>
+
+    <!-- PIE SENCILLO DE BOLSILLO -->
+    <footer class="mt-8 text-center text-xs font-semibold text-tinta/65 px-2">
+      Guárdala en favoritos o pásala por el grupo · Hecha para llevar siempre en el bolso.
+    </footer>
+  </div>
+
+  <script>
+    // Clave de almacenamiento local para conservar bloques añadidos y modificaciones de todos los bloques
+    const STORAGE_KEY_BLOQUES = 'guia_baraja_bloques_personalizados_v1';
+    const STORAGE_KEY_INICIALES_EDITADOS = 'guia_baraja_iniciales_modificados_v1';
+    let filtroActual = 'todos';
+
+    // Bloques iniciales de la guía (sin el rompehielos exprés eliminado)
+    const BLOQUES_INICIALES = [
+      {
+        id: 'base-1-puteo',
+        numero: '01',
+        subtitulo: 'Previa y beber',
+        badge: 'Previa / Tarde',
+        titulo: 'El Puteo',
+        situacion: 'previa',
+        categorias: ['previa'],
+        icono: '♠',
+        estiloIcono: 'bg-fucsia text-white',
+        colorTexto: 'text-fucsia',
+        descripcion:
+          'Ideal para previas y tardes tontas: apuestas cuántas bazas o manos vas a ganar en cada ronda. Si aciertas o te pasas, pierdes vidas.',
+        reglaClave:
+          '⚠️ Regla clave: siempre debe perder una vida al menos una persona en cada ronda.',
+      },
+      {
+        id: 'base-2-pareja',
+        numero: '02',
+        subtitulo: 'Pareja (2 personas)',
+        badge: '2 jugadoras',
+        titulo: 'Ordenar a 5 en pareja',
+        situacion: 'pareja',
+        categorias: ['pareja', 'previa'],
+        icono: '♥',
+        estiloIcono: 'bg-cobalto text-white',
+        colorTexto: 'text-cobalto',
+        descripcion:
+          'Para 2 personas: lanzas 5 nombres y un orden (por ejemplo, ordenar 5 amigas en orden de desordenadas). Las dos personas los ordenan, luego vais lanzando las cartas del orden asociado y cada vez que te equivocas bebes.',
+        reglaClave: '',
+      },
+      {
+        id: 'base-3-peaje',
+        numero: '03',
+        subtitulo: 'Previa y beber',
+        badge: 'Ritmo ágil',
+        titulo: 'El Peaje',
+        situacion: 'previa',
+        categorias: ['previa'],
+        icono: '♣',
+        estiloIcono: 'bg-lima text-tinta',
+        colorTexto: 'text-tinta/80',
+        descripcion:
+          'Juego de beber: cada vez que alguien incumple la regla acordada, falla o pasa por el peaje de la ronda o carta, paga bebiendo. Tiene un ritmo ágil perfecto para previas y grupos.',
+        reglaClave: '',
+      },
+      {
+        id: 'base-4-bar',
+        numero: '04',
+        subtitulo: 'Bar y romper el hielo',
+        badge: 'En el bar',
+        titulo: 'Modo ligar / conocer gente en un bar',
+        situacion: 'bar',
+        categorias: ['bar'],
+        icono: '♦',
+        estiloIcono: 'bg-fucsia text-white',
+        colorTexto: 'text-fucsia',
+        descripcion:
+          'Le dices al camarero que ese día en el bar hay un juego, se han sorteado dos mesas a las que regalar un chupito y qué se hace para que se lo tomen juntos y se animen. Tú eliges realmente la mesa, pero el camarero hace de intermediario para que no sea incómodo. Llevar la baraja da tema de conversación y forma de romper el hielo.',
+        reglaClave: '',
+      },
+      {
+        id: 'base-5-decisiones',
+        numero: '05',
+        subtitulo: 'Decisiones',
+        badge: 'Sin debatir',
+        titulo: "Fin a los 'me da igual'",
+        situacion: 'decisiones',
+        categorias: ['decisiones'],
+        icono: '♠',
+        estiloIcono: 'bg-ambar text-tinta',
+        colorTexto: 'text-tinta/80',
+        descripcion:
+          'Asignad opciones a palos o cartas (dónde ir, qué pedir, qué hacer) y sacad una al azar cuando nadie se decida. Lo que salga decide el plan al instante.',
+        reglaClave: '',
+      },
+    ];
+
+    // Metadatos visuales y etiquetas por categoría para tarjetas
+    const META_CATEGORIAS = {
+      previa: {
+        etiqueta: 'Previa y beber',
+        badge: 'Previa',
+        colorTexto: 'text-fucsia',
+      },
+      pareja: {
+        etiqueta: 'Pareja',
+        badge: '2 jugadoras',
+        colorTexto: 'text-cobalto',
+      },
+      bar: {
+        etiqueta: 'Bar y romper el hielo',
+        badge: 'En el bar',
+        colorTexto: 'text-fucsia',
+      },
+      decisiones: {
+        etiqueta: 'Decisiones',
+        badge: 'Al azar',
+        colorTexto: 'text-tinta/80',
+      },
+      rompehielos: {
+        etiqueta: 'Rompehielos',
+        badge: 'Conversación',
+        colorTexto: 'text-cobalto',
+      },
+      otro: {
+        etiqueta: 'Otro',
+        badge: 'Extra',
+        colorTexto: 'text-tinta/80',
+      },
+    };
+
+    // Estilos de insignia según el icono o palo seleccionado
+    const ESTILO_ICONO = {
+      '♠': 'bg-tinta text-papel',
+      '♥': 'bg-fucsia text-white',
+      '♣': 'bg-lima text-tinta',
+      '♦': 'bg-cobalto text-white',
+      '★': 'bg-ambar text-tinta',
+      '🎲': 'bg-ambar text-tinta',
+    };
+
+    /**
+     * Escapa caracteres especiales para evitar inyección HTML al insertar texto de usuario.
+     */
+    function escaparHTML(texto) {
+      return String(texto || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /**
+     * Lee de forma segura los bloques añadidos almacenados en localStorage.
+     */
+    function obtenerBloquesPersonalizados() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_BLOQUES);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (error) {
+        return [];
+      }
+    }
+
+    /**
+     * Guarda en localStorage la lista actualizada de bloques añadidos.
+     */
+    function guardarListaPersonalizada(bloques) {
+      try {
+        localStorage.setItem(STORAGE_KEY_BLOQUES, JSON.stringify(bloques));
+        return true;
+      } catch (error) {
+        mostrarAviso('No se pudo guardar en el almacenamiento del navegador.', 'error');
+        return false;
+      }
+    }
+
+    /**
+     * Lee los cambios aplicados a los bloques iniciales desde localStorage.
+     */
+    function obtenerModificacionesIniciales() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_INICIALES_EDITADOS);
+        if (!raw) return {};
+        const parsed = JSON.parse(raw);
+        return parsed && typeof parsed === 'object' ? parsed : {};
+      } catch (error) {
+        return {};
+      }
+    }
+
+    /**
+     * Guarda los cambios aplicados a bloques iniciales en localStorage.
+     */
+    function guardarModificacionesIniciales(modificaciones) {
+      try {
+        localStorage.setItem(STORAGE_KEY_INICIALES_EDITADOS, JSON.stringify(modificaciones));
+        return true;
+      } catch (error) {
+        mostrarAviso('No se pudo guardar el cambio en el navegador.', 'error');
+        return false;
+      }
+    }
+
+    /**
+     * Devuelve los bloques iniciales combinados con cualquier modificación guardada.
+     */
+    function obtenerBloquesInicialesCombinados() {
+      const mods = obtenerModificacionesIniciales();
+      return BLOQUES_INICIALES.map((bloque) => {
+        const cambio = mods[bloque.id];
+        if (!cambio) return { ...bloque };
+
+        const situacionActual = cambio.situacion || bloque.situacion;
+        const categoriasActualizadas = Array.from(
+          new Set([situacionActual, ...(cambio.categorias || bloque.categorias || [])])
+        );
+
+        return {
+          ...bloque,
+          titulo: cambio.titulo || bloque.titulo,
+          situacion: situacionActual,
+          categorias: categoriasActualizadas,
+          icono: cambio.icono || bloque.icono,
+          estiloIcono: ESTILO_ICONO[cambio.icono] || bloque.estiloIcono,
+          descripcion: cambio.descripcion || bloque.descripcion,
+          editado: true,
+        };
+      });
+    }
+
+    /**
+     * Abre o cierra el formulario desplegable para añadir o modificar un bloque.
+     */
+    function alternarFormulario() {
+      const panel = document.getElementById('panel-nuevo-bloque');
+      if (!panel) return;
+      const estaAbierto = !panel.classList.contains('hidden');
+      if (estaAbierto) {
+        cerrarFormulario();
+      } else {
+        prepararFormularioNuevo();
+        panel.classList.remove('hidden');
+        actualizarEstadoBotonFormulario(true);
+        const inputTitulo = document.getElementById('input-titulo');
+        if (inputTitulo) inputTitulo.focus();
+      }
+    }
+
+    /**
+     * Cierra el formulario desplegable y limpia el estado de edición.
+     */
+    function cerrarFormulario() {
+      const panel = document.getElementById('panel-nuevo-bloque');
+      const form = document.getElementById('form-nuevo-bloque');
+      const idInput = document.getElementById('bloque-editando-id');
+      const tipoInput = document.getElementById('bloque-editando-tipo');
+      if (panel) panel.classList.add('hidden');
+      if (form) form.reset();
+      if (idInput) idInput.value = '';
+      if (tipoInput) tipoInput.value = 'custom';
+      actualizarEstadoBotonFormulario(false);
+    }
+
+    /**
+     * Actualiza el texto y atributo aria-expanded del botón principal.
+     */
+    function actualizarEstadoBotonFormulario(abierto) {
+      const btn = document.getElementById('btn-toggle-formulario');
+      const icono = document.getElementById('icono-toggle-form');
+      const texto = document.getElementById('texto-toggle-form');
+      if (btn) btn.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+      if (icono) icono.textContent = abierto ? '−' : '+';
+      if (texto) texto.textContent = abierto ? 'Ocultar formulario' : 'Añadir bloque';
+    }
+
+    /**
+     * Configura el formulario en modo creación.
+     */
+    function prepararFormularioNuevo() {
+      const idInput = document.getElementById('bloque-editando-id');
+      const tipoInput = document.getElementById('bloque-editando-tipo');
+      const tituloForm = document.getElementById('titulo-formulario-bloque');
+      const btnGuardar = document.getElementById('btn-guardar-bloque');
+      const form = document.getElementById('form-nuevo-bloque');
+      if (form) form.reset();
+      if (idInput) idInput.value = '';
+      if (tipoInput) tipoInput.value = 'custom';
+      if (tituloForm) tituloForm.textContent = 'Nuevo bloque';
+      if (btnGuardar) btnGuardar.textContent = 'Guardar bloque';
+    }
+
+    /**
+     * Carga cualquier bloque (inicial o añadido) en el formulario para editarlo o modificarlo.
+     */
+    function editarBloque(id, tipo = 'custom') {
+      let bloque = null;
+      if (tipo === 'inicial') {
+        bloque = obtenerBloquesInicialesCombinados().find((item) => item.id === id) || null;
+      } else {
+        bloque = obtenerBloquesPersonalizados().find((item) => item.id === id) || null;
+      }
+
+      if (!bloque) {
+        mostrarAviso('No se encontró ese bloque para modificar.', 'error');
+        return;
+      }
+
+      const panel = document.getElementById('panel-nuevo-bloque');
+      const idInput = document.getElementById('bloque-editando-id');
+      const tipoInput = document.getElementById('bloque-editando-tipo');
+      const tituloInput = document.getElementById('input-titulo');
+      const situacionSelect = document.getElementById('select-situacion');
+      const iconoSelect = document.getElementById('select-icono');
+      const descTextarea = document.getElementById('textarea-descripcion');
+      const tituloForm = document.getElementById('titulo-formulario-bloque');
+      const btnGuardar = document.getElementById('btn-guardar-bloque');
+
+      if (idInput) idInput.value = bloque.id;
+      if (tipoInput) tipoInput.value = tipo;
+      if (tituloInput) tituloInput.value = bloque.titulo || '';
+      if (situacionSelect) situacionSelect.value = bloque.situacion || 'otro';
+      if (iconoSelect) iconoSelect.value = bloque.icono || '★';
+      if (descTextarea) descTextarea.value = bloque.descripcion || '';
+      if (tituloForm) tituloForm.textContent = 'Modificar bloque';
+      if (btnGuardar) btnGuardar.textContent = 'Guardar cambios';
+
+      if (panel) {
+        panel.classList.remove('hidden');
+        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+      actualizarEstadoBotonFormulario(true);
+      if (tituloInput) tituloInput.focus();
+    }
+
+    /**
+     * Crea un bloque nuevo o guarda los cambios realizados a uno existente (inicial o añadido).
+     */
+    function guardarBloquePersonalizado(event) {
+      event.preventDefault();
+
+      try {
+        const idEditando = (document.getElementById('bloque-editando-id')?.value || '').trim();
+        const tipoEditando = (document.getElementById('bloque-editando-tipo')?.value || 'custom').trim();
+        const titulo = (document.getElementById('input-titulo')?.value || '').trim();
+        const situacion = document.getElementById('select-situacion')?.value || 'otro';
+        const icono = document.getElementById('select-icono')?.value || '★';
+        const descripcion = (document.getElementById('textarea-descripcion')?.value || '').trim();
+
+        if (!titulo || !descripcion) {
+          mostrarAviso('Escribe un título y una descripción para el bloque.', 'error');
+          return;
+        }
+
+        if (idEditando && tipoEditando === 'inicial') {
+          const mods = obtenerModificacionesIniciales();
+          const original = BLOQUES_INICIALES.find((b) => b.id === idEditando);
+          const categoriasBase = original ? original.categorias : [situacion];
+          const categoriasActualizadas = Array.from(new Set([situacion, ...categoriasBase]));
+
+          mods[idEditando] = {
+            titulo,
+            situacion,
+            categorias: categoriasActualizadas,
+            icono,
+            descripcion,
+            actualizadoEn: Date.now(),
+          };
+
+          if (!guardarModificacionesIniciales(mods)) return;
+          renderizarTodosLosBloques();
+          aplicarFiltro(filtroActual);
+          cerrarFormulario();
+          mostrarAviso('Bloque modificado y guardado.');
+          return;
+        }
+
+        const bloques = obtenerBloquesPersonalizados();
+
+        if (idEditando) {
+          const indice = bloques.findIndex((item) => item.id === idEditando);
+          if (indice !== -1) {
+            bloques[indice] = {
+              ...bloques[indice],
+              titulo,
+              situacion,
+              icono,
+              descripcion,
+              actualizadoEn: Date.now(),
+            };
+          }
+          if (!guardarListaPersonalizada(bloques)) return;
+          renderizarTodosLosBloques();
+          aplicarFiltro(filtroActual);
+          cerrarFormulario();
+          mostrarAviso('Bloque modificado y guardado.');
+        } else {
+          const nuevoBloque = {
+            id: `custom_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+            titulo,
+            situacion,
+            icono,
+            descripcion,
+            creadoEn: Date.now(),
+          };
+          bloques.unshift(nuevoBloque);
+          if (!guardarListaPersonalizada(bloques)) return;
+          renderizarTodosLosBloques();
+          aplicarFiltro(filtroActual);
+          cerrarFormulario();
+          mostrarAviso('Nuevo bloque añadido a la guía.');
+        }
+      } catch (error) {
+        mostrarAviso('Ocurrió un error al guardar el bloque.', 'error');
+      }
+    }
+
+    /**
+     * Elimina únicamente un bloque añadido indicado por su id.
+     */
+    function eliminarBloquePersonalizado(id) {
+      try {
+        const bloques = obtenerBloquesPersonalizados();
+        const restantes = bloques.filter((item) => item.id !== id);
+        if (restantes.length === bloques.length) return;
+
+        if (!guardarListaPersonalizada(restantes)) return;
+
+        const idEditando = document.getElementById('bloque-editando-id')?.value;
+        if (idEditando === id) {
+          cerrarFormulario();
+        }
+
+        renderizarTodosLosBloques();
+        aplicarFiltro(filtroActual);
+        mostrarAviso('Bloque eliminado.');
+      } catch (error) {
+        mostrarAviso('No se pudo eliminar el bloque.', 'error');
+      }
+    }
+
+    /**
+     * Borra todos los bloques añadidos creados por el usuario sin tocar los bloques iniciales.
+     */
+    function restablecerPersonalizados() {
+      try {
+        localStorage.removeItem(STORAGE_KEY_BLOQUES);
+        cerrarFormulario();
+        renderizarTodosLosBloques();
+        aplicarFiltro(filtroActual);
+        mostrarAviso('Se borraron los bloques añadidos.');
+      } catch (error) {
+        mostrarAviso('No se pudieron borrar los bloques añadidos.', 'error');
+      }
+    }
+
+    /**
+     * Dibuja todos los bloques (iniciales y añadidos) con botón de Editar/Modificar
+     * visible en cada tarjeta y sin referencias a "tuyo".
+     */
+    function renderizarTodosLosBloques() {
+      const contenedor = document.getElementById('contenedor-bloques-todos');
+      const btnRestablecer = document.getElementById('btn-restablecer-personalizados');
+      if (!contenedor) return;
+
+      const bloquesIniciales = obtenerBloquesInicialesCombinados();
+      const bloquesPersonalizados = obtenerBloquesPersonalizados();
+
+      if (btnRestablecer) {
+        btnRestablecer.classList.toggle('hidden', bloquesPersonalizados.length === 0);
+      }
+
+      const htmlIniciales = bloquesIniciales
+        .map((bloque) => {
+          const catKey = META_CATEGORIAS[bloque.situacion] ? bloque.situacion : 'otro';
+          const metaCat = META_CATEGORIAS[catKey];
+          const categoriasAttr = (bloque.categorias || [catKey]).join(' ');
+          const iconoValido = ESTILO_ICONO[bloque.icono] ? bloque.icono : '♠';
+          const claseIcono = bloque.estiloIcono || ESTILO_ICONO[iconoValido] || 'bg-tinta text-papel';
+          const etiquetaSuperior = `${escaparHTML(bloque.numero)} · ${escaparHTML(
+            bloque.subtitulo || metaCat.etiqueta
+          )}${bloque.editado ? ' · Modificado' : ''}`;
+
+          return `
+            <article
+              data-categorias="${escaparHTML(categoriasAttr)}"
+              class="card-item bg-cardbg border-2 border-borde rounded-2xl p-4 sm:p-5 shadow-brutal"
+            >
+              <div class="flex items-start justify-between gap-3 mb-2.5">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-9 h-9 rounded-xl border-2 border-borde ${claseIcono} font-black text-base flex items-center justify-center shrink-0">
+                    ${escaparHTML(iconoValido)}
+                  </span>
+                  <div class="min-w-0">
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider ${
+                      bloque.colorTexto || metaCat.colorTexto
+                    } block">
+                      ${etiquetaSuperior}
+                    </span>
+                    <h2 class="text-lg sm:text-xl font-black leading-tight break-words">
+                      ${escaparHTML(bloque.titulo)}
+                    </h2>
+                  </div>
+                </div>
+                <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg border border-borde bg-papel shrink-0">
+                  ${escaparHTML(bloque.badge || metaCat.badge)}
+                </span>
+              </div>
+
+              <p class="text-sm sm:text-[15px] leading-relaxed text-tinta/90 whitespace-pre-line break-words">
+                ${escaparHTML(bloque.descripcion)}
+              </p>
+
+              ${
+                bloque.reglaClave
+                  ? `<div class="mt-3 bg-ambar/20 border border-borde rounded-xl p-3 text-xs sm:text-sm font-bold text-tinta">${escaparHTML(
+                      bloque.reglaClave
+                    )}</div>`
+                  : ''
+              }
+
+              <div class="mt-3.5 pt-3 border-t border-borde/20 flex items-center justify-end gap-2">
+                <button
+                  type="button"
+                  onclick="editarBloque('${escaparHTML(bloque.id)}', 'inicial')"
+                  class="px-3 py-1.5 rounded-lg border border-borde bg-papel hover:bg-ambar/30 text-xs font-extrabold text-tinta cursor-pointer"
+                >
+                  Editar / Modificar
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      const htmlPersonalizados = bloquesPersonalizados
+        .map((bloque, idx) => {
+          const catKey = META_CATEGORIAS[bloque.situacion] ? bloque.situacion : 'otro';
+          const metaCat = META_CATEGORIAS[catKey];
+          const iconoValido = ESTILO_ICONO[bloque.icono] ? bloque.icono : '★';
+          const claseIcono = ESTILO_ICONO[bloque.icono] || 'bg-ambar text-tinta';
+          const numeroVisible = String(bloquesIniciales.length + 1 + idx).padStart(2, '0');
+
+          return `
+            <article
+              data-categorias="${escaparHTML(catKey)}"
+              data-personalizado="true"
+              class="card-item bg-cardbg border-2 border-borde rounded-2xl p-4 sm:p-5 shadow-brutal"
+            >
+              <div class="flex items-start justify-between gap-2 mb-2.5">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-9 h-9 rounded-xl border-2 border-borde ${claseIcono} font-black text-base flex items-center justify-center shrink-0">
+                    ${escaparHTML(iconoValido)}
+                  </span>
+                  <div class="min-w-0">
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider ${metaCat.colorTexto} block">
+                      ${numeroVisible} · ${escaparHTML(metaCat.etiqueta)}
+                    </span>
+                    <h2 class="text-lg sm:text-xl font-black leading-tight break-words">
+                      ${escaparHTML(bloque.titulo)}
+                    </h2>
+                  </div>
+                </div>
+                <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg border border-borde bg-lima/35 shrink-0">
+                  ${escaparHTML(metaCat.badge)}
+                </span>
+              </div>
+
+              <p class="text-sm sm:text-[15px] leading-relaxed text-tinta/90 whitespace-pre-line break-words">
+                ${escaparHTML(bloque.descripcion)}
+              </p>
+
+              <div class="mt-3.5 pt-3 border-t border-borde/20 flex items-center justify-end gap-2">
+                <button
+                  type="button"
+                  onclick="editarBloque('${escaparHTML(bloque.id)}', 'custom')"
+                  class="px-3 py-1.5 rounded-lg border border-borde bg-papel hover:bg-ambar/30 text-xs font-extrabold text-tinta cursor-pointer"
+                >
+                  Editar / Modificar
+                </button>
+                <button
+                  type="button"
+                  onclick="eliminarBloquePersonalizado('${escaparHTML(bloque.id)}')"
+                  class="px-3 py-1.5 rounded-lg border border-borde bg-papel hover:bg-fucsia/15 text-xs font-extrabold text-fucsia cursor-pointer"
+                >
+                  Eliminar
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      contenedor.innerHTML = `${htmlIniciales}${htmlPersonalizados}`;
+    }
+
+    /**
+     * Filtra las tarjetas de juegos según la categoría seleccionada
+     * y actualiza el estilo del botón activo y el contador visible.
+     */
+    function aplicarFiltro(categoria) {
+      try {
+        filtroActual = categoria || 'todos';
+        const tarjetas = document.querySelectorAll('#lista-juegos article[data-categorias]');
+        const botones = document.querySelectorAll('.filtro-btn');
+        const contador = document.getElementById('contador-filtros');
+
+        let visibles = 0;
+
+        tarjetas.forEach((tarjeta) => {
+          const categoriasTarjeta = (tarjeta.getAttribute('data-categorias') || '').split(' ');
+          const coincide = filtroActual === 'todos' || categoriasTarjeta.includes(filtroActual);
+
+          if (coincide) {
+            tarjeta.classList.remove('hidden');
+            visibles += 1;
+          } else {
+            tarjeta.classList.add('hidden');
+          }
+        });
+
+        botones.forEach((btn) => {
+          const esActivo = btn.getAttribute('data-filtro') === filtroActual;
+          btn.classList.toggle('activo', esActivo);
+
+          if (esActivo) {
+            btn.classList.remove('bg-cardbg', 'text-tinta', 'hover:bg-ambar/25');
+            btn.classList.add('bg-tinta', 'text-papel');
+          } else {
+            btn.classList.remove('bg-tinta', 'text-papel');
+            btn.classList.add('bg-cardbg', 'text-tinta', 'hover:bg-ambar/25');
+          }
+        });
+
+        if (contador) {
+          contador.textContent = visibles === 1 ? '1 opción' : `${visibles} opciones`;
+        }
+      } catch (error) {
+        mostrarAviso('No se pudo aplicar el filtro en este momento.', 'error');
+      }
+    }
+
+    // Inicializa todos los bloques y el contador al cargar la página
+    document.addEventListener('DOMContentLoaded', () => {
+      renderizarTodosLosBloques();
+      aplicarFiltro('todos');
+    });
+
+    /**
+     * Muestra un mensaje temporal dentro de la página sin usar alert().
+     */
+    function mostrarAviso(mensaje, tipo = 'ok') {
+      const aviso = document.getElementById('aviso-estado');
+      if (!aviso) return;
+
+      aviso.textContent = mensaje;
+      aviso.classList.remove('hidden', 'bg-lima/40', 'bg-fucsia/20');
+      aviso.classList.add(tipo === 'error' ? 'bg-fucsia/20' : 'bg-lima/40');
+
+      clearTimeout(window.__avisoTimer);
+      window.__avisoTimer = setTimeout(() => {
+        aviso.classList.add('hidden');
+      }, 2800);
+    }
+
+    /**
+     * Copia el enlace actual al portapapeles usando execCommand como respaldo
+     * compatible con iframes y navegadores móviles.
+     */
+    function copiarEnlace() {
+      const url = window.location.href;
+      const textoBtn = document.getElementById('texto-copiar');
+
+      try {
+        const inputTemp = document.createElement('input');
+        inputTemp.value = url;
+        inputTemp.setAttribute('readonly', '');
+        inputTemp.style.position = 'absolute';
+        inputTemp.style.left = '-9999px';
+        document.body.appendChild(inputTemp);
+        inputTemp.select();
+        inputTemp.setSelectionRange(0, inputTemp.value.length);
+
+        const copiado = document.execCommand('copy');
+        document.body.removeChild(inputTemp);
+
+        if (copiado) {
+          if (textoBtn) textoBtn.textContent = '¡Copiado!';
+          mostrarAviso('Enlace copiado al portapapeles.');
+          setTimeout(() => {
+            if (textoBtn) textoBtn.textContent = 'Copiar enlace';
+          }, 2000);
+        } else {
+          mostrarAviso(`Enlace listo: ${url}`);
+        }
+      } catch (error) {
+        mostrarAviso('No se pudo copiar automáticamente.', 'error');
+      }
+    }
+
+    /**
+     * Abre el menú nativo para compartir en móvil si está disponible;
+     * si no, copia el enlace como alternativa directa.
+     */
+    async function compartirGuia() {
+      const datosCompartir = {
+        title: 'GUÍA RÁPIDA PARA TU BARAJA',
+        text: 'Por si no sabes por dónde empezar con la baraja.',
+        url: window.location.href,
+      };
+
+      try {
+        if (navigator.share) {
+          await navigator.share(datosCompartir);
+          mostrarAviso('Guía compartida.');
+        } else {
+          copiarEnlace();
+        }
+      } catch (error) {
+        // Si el usuario cancela el diálogo nativo de compartir, no mostramos error molesto
+        if (error && error.name !== 'AbortError') {
+          copiarEnlace();
+        }
+      }
+    }
+  </script>
+</body>
+</html>
